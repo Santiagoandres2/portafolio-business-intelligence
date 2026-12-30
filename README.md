@@ -19,6 +19,16 @@ Sistema completo de BI educativo sobre **8,634 registros** de estudiantes (datos
 
 ---
 
+### 2. [BI y Pricing del Mercado Farmacéutico en Colombia (Datos Oficiales CNPMDM & MinSalud)](./Proyecto%202%20precios%20de%20medicamentos/)
+Análisis **End-to-End de Pricing y Regulación Farmacéutica** sobre **39,458 medicamentos regulados (CNPMDM)** y **12,408 presentaciones del Termómetro Comercial** (452 fabricantes):
+- **Problema de negocio:** Evaluar cobertura de control directo comercial (**67.3%** regulado vs **32.7%** sin tope), dispersión intra-molécula (**2.5x**) y auditoría de anomalías reales en fuentes oficiales.
+- **Arquitectura:** **MySQL 8.0** (`mercado_farma_col`, modelo constelación con tabla puente `dim_principio_activo` 1:N cruzando **393 moléculas**) → **Python ETL** → **Power BI (`.pbip`)** con 18 medidas DAX y **4 páginas ejecutivas**.
+- **KPIs principales:** `39,458` CUMs Regulados · `67.3%` Tope Comercial · `$65,984` Mediana Institucional · `6.55%` Margen IPS · `12,408` Presentaciones Termómetro · `$3,844` Mediana Unitaria · `2.5x` Dispersión Máx/Mín.
+
+👉 **[Ver Informe Ejecutivo](./Proyecto%202%20precios%20de%20medicamentos/INFORME_EJECUTIVO.md)** · **[Ver documentación y código del Proyecto 2](./Proyecto%202%20precios%20de%20medicamentos/README.md)**
+
+---
+
 ## 🛠️ Stack Tecnológico
 
 | Área | Herramientas |

@@ -1,0 +1,126 @@
+table Fact_Termometro
+	lineageTag: 0faa15fc-07e6-4646-9279-4f9f45531e4a
+
+	column id_registro
+		dataType: int64
+		formatString: 0
+		lineageTag: 59956379-62c7-4d54-a349-dee6630a5c8c
+		summarizeBy: none
+		sourceColumn: id_registro
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_principio_activo
+		dataType: int64
+		formatString: 0
+		lineageTag: 998cb9fd-a95d-4176-b8ad-bc88e9dc3dd3
+		summarizeBy: sum
+		sourceColumn: id_principio_activo
+
+		annotation SummarizationSetBy = Automatic
+
+	column principio_activo
+		dataType: string
+		lineageTag: 486e5dec-5a90-4bfb-afd0-c04748a60112
+		summarizeBy: none
+		sourceColumn: principio_activo
+
+		annotation SummarizationSetBy = Automatic
+
+	column estado_regulacion
+		dataType: string
+		lineageTag: df437ccb-f417-407d-93e3-6171f9d28cf0
+		summarizeBy: none
+		sourceColumn: estado_regulacion
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_fabricante
+		dataType: int64
+		formatString: 0
+		lineageTag: 532aaa9b-a2c3-44de-b23a-c7ccfbc07dc2
+		summarizeBy: none
+		sourceColumn: id_fabricante
+
+		annotation SummarizationSetBy = Automatic
+
+	column fabricante
+		dataType: string
+		lineageTag: ff3b0cd2-c918-4206-b5d1-79105acf54cc
+		summarizeBy: none
+		sourceColumn: fabricante
+
+		annotation SummarizationSetBy = Automatic
+
+	column numerofactor
+		dataType: int64
+		formatString: 0
+		lineageTag: 67bbf2e0-6abb-4f26-b07d-4f82bea9de37
+		summarizeBy: none
+		sourceColumn: numerofactor
+
+		annotation SummarizationSetBy = Automatic
+
+	column factor_precio
+		dataType: string
+		lineageTag: 9d8d845a-f1ed-4487-8601-f7747a8cc869
+		summarizeBy: none
+		sourceColumn: factor_precio
+
+		annotation SummarizationSetBy = Automatic
+
+	column unidad_dispensacion
+		dataType: string
+		lineageTag: c95127ff-102b-4133-a7de-a81ab748d774
+		summarizeBy: none
+		sourceColumn: unidad_dispensacion
+
+		annotation SummarizationSetBy = Automatic
+
+	column concentracion
+		dataType: string
+		lineageTag: d69bc0cd-26de-4427-ba03-42f69f2dec31
+		summarizeBy: none
+		sourceColumn: concentracion
+
+		annotation SummarizationSetBy = Automatic
+
+	column unidad_base
+		dataType: string
+		lineageTag: 39151e0c-5407-46cd-aa68-a3e8268bb305
+		summarizeBy: none
+		sourceColumn: unidad_base
+
+		annotation SummarizationSetBy = Automatic
+
+	column nombre_comercial
+		dataType: string
+		lineageTag: 426b22c9-efbf-465f-8d05-e51c7ae5d7a5
+		summarizeBy: none
+		sourceColumn: nombre_comercial
+
+		annotation SummarizationSetBy = Automatic
+
+	column precio_unitario
+		dataType: double
+		lineageTag: 5c59a988-cca2-4630-a6c6-a9d9f35c2288
+		summarizeBy: sum
+		sourceColumn: precio_unitario
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition Fact_Termometro = m
+		mode: import
+		source =
+				let
+				  Origen = Excel.Workbook(File.Contents("C:\Users\santi\OneDrive\Desktop\Proyectos Datos\Proyecto 2 precios de medicamentos\reportes\power_bi\Modelo_Mercado_Farma_PowerBI.xlsx"), null, true),
+				  #"Navegación 1" = Origen{[Item = "Fact_Termometro", Kind = "Sheet"]}[Data],
+				  #"Encabezados promovidos" = Table.PromoteHeaders(#"Navegación 1", [PromoteAllScalars = true]),
+				  #"Tipo de columna cambiado" = Table.TransformColumnTypes(#"Encabezados promovidos", {{"id_registro", Int64.Type}, {"id_principio_activo", Int64.Type}, {"principio_activo", type text}, {"estado_regulacion", type text}, {"id_fabricante", Int64.Type}, {"fabricante", type text}, {"numerofactor", Int64.Type}, {"factor_precio", type text}, {"unidad_dispensacion", type text}, {"concentracion", type text}, {"unidad_base", type text}, {"nombre_comercial", type text}, {"precio_unitario", type number}}, "es")
+				in
+				  #"Tipo de columna cambiado"
+
+	annotation PBI_ResultType = Table
+

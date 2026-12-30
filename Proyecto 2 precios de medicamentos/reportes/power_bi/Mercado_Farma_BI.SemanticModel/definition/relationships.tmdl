@@ -1,0 +1,25 @@
+relationship rel_pm_pa_00000001
+	fromColumn: Fact_Precios_Maximos.id_principio_activo
+	toColumn: Dim_Principio_Activo.id_principio_activo
+
+relationship rel_pm_mr_00000002
+	fromColumn: Fact_Precios_Maximos.id_mercado
+	toColumn: Dim_Mercado_Relevante.id_mercado
+
+relationship rel_tp_pa_00000003
+	fromColumn: Fact_Termometro.id_principio_activo
+	toColumn: Dim_Principio_Activo.id_principio_activo
+
+relationship rel_tp_fab_00000004
+	fromColumn: Fact_Termometro.id_fabricante
+	toColumn: Dim_Fabricante.id_fabricante
+
+relationship rel_tp_fac_00000005
+	fromColumn: Fact_Termometro.numerofactor
+	toColumn: Dim_Factor_Precio.numerofactor
+
+relationship 65c9cd03-9e3a-4701-9f79-b11452c5a124
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Fact_Precios_Maximos.fecha_inicio_vigencia
+	toColumn: LocalDateTable_4de7f540-4ea7-40f5-a9f2-3d94afb62969.Date
+

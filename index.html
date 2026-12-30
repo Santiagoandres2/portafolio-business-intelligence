@@ -275,6 +275,75 @@
       </div>
     </div>
 
+    <h2 class="section-title">Proyecto 2: BI y Pricing del Mercado Farmacéutico en Colombia (Datos Oficiales)</h2>
+    <div class="card">
+      <p>
+        Solución <strong>End-to-End de Business Intelligence y Pricing Farmacéutico</strong> sobre datos oficiales de Colombia
+        (<strong>39,458 medicamentos regulados CNPMDM</strong> y <strong>12,408 presentaciones del Termómetro MinSalud</strong>),
+        con auditoría de calidad de datos, modelo constelación en MySQL 8.0 y dashboard de 4 páginas en Power BI.
+      </p>
+
+      <div class="kpi-grid">
+        <div class="kpi"><div class="label">CUMs Regulados</div><div class="val">39,458</div></div>
+        <div class="kpi"><div class="label">Tope Comercial</div><div class="val">67.3%</div></div>
+        <div class="kpi teal"><div class="label">Mediana Institucional</div><div class="val">$65,984</div></div>
+        <div class="kpi"><div class="label">Termómetro (Limpias)</div><div class="val">12,408</div></div>
+        <div class="kpi teal"><div class="label">Mediana Unitaria</div><div class="val">$3,844</div></div>
+        <div class="kpi alert"><div class="label">Dispersión Máx/Mín</div><div class="val">2.5x</div></div>
+      </div>
+
+      <div class="pipeline">
+        <div class="step">
+          <h3>1. Auditoría &amp; ETL (Python)</h3>
+          <p>Limpieza de 8 columnas vacías, separadores mixtos, 12,902 <code>No Regulado</code>, 126 duplicados exactos y normalización de 452 fabricantes.</p>
+        </div>
+        <div class="step">
+          <h3>2. Modelo Constelación (MySQL)</h3>
+          <p>Base <code>mercado_farma_col</code> con tabla puente <code>dim_principio_activo</code> (393 moléculas compartidas) y 3 vistas analíticas SQL.</p>
+        </div>
+        <div class="step">
+          <h3>3. Power BI &amp; 18 Medidas DAX</h3>
+          <p>Dashboard de 4 páginas (Regulación CNPMDM, Termómetro, Cruce Estratégico y Ranking de Precios depurado de outliers).</p>
+        </div>
+      </div>
+
+      <div class="gallery">
+        <h3>Dashboard Power BI — Página 1: Regulación CNPMDM (Control Directo)</h3>
+        <img class="img-main" src="./Proyecto%202%20precios%20de%20medicamentos/reportes/power_bi/dashboard_pagina_1.png" alt="Proyecto 2 - Página 1: Regulación CNPMDM" />
+
+        <h3>Dashboard Power BI — Página 2: Termómetro Comercial y Competencia</h3>
+        <img class="img-main" src="./Proyecto%202%20precios%20de%20medicamentos/reportes/power_bi/dashboard_pagina_2.png" alt="Proyecto 2 - Página 2: Termómetro Comercial" />
+
+        <h3>Dashboard Power BI — Página 3: Cruce Regulación vs. Mercado (393 Moléculas)</h3>
+        <img class="img-main" src="./Proyecto%202%20precios%20de%20medicamentos/reportes/power_bi/dashboard_pagina_3.png" alt="Proyecto 2 - Página 3: Cruce Regulación vs Mercado" />
+
+        <h3>Dashboard Power BI — Página 4: Ranking de Precios (Más Costosos vs. Más Económicos)</h3>
+        <img class="img-main" src="./Proyecto%202%20precios%20de%20medicamentos/reportes/power_bi/dashboard_pagina_4.png" alt="Proyecto 2 - Página 4: Ranking de Precios" />
+
+        <h3>Análisis Exploratorio en Python (Matplotlib / Seaborn)</h3>
+        <div class="charts-grid">
+          <div class="chart-box">
+            <img src="./Proyecto%202%20precios%20de%20medicamentos/reportes/graficas/regulados_por_anio.png" alt="Medicamentos regulados por año" />
+            <span>Medicamentos regulados por año de vigencia</span>
+          </div>
+          <div class="chart-box">
+            <img src="./Proyecto%202%20precios%20de%20medicamentos/reportes/graficas/top_fabricantes_termometro.png" alt="Top 10 fabricantes" />
+            <span>Top 10 fabricantes en Termómetro</span>
+          </div>
+          <div class="chart-box">
+            <img src="./Proyecto%202%20precios%20de%20medicamentos/reportes/graficas/distribucion_factor_precio.png" alt="Distribución por factor de precio" />
+            <span>Distribución por factor de precio (Bajo/Medio/Alto)</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <a class="btn" href="./Proyecto%202%20precios%20de%20medicamentos/reportes/power_bi/Mercado_Farma_BI.pdf" target="_blank">Ver Dashboard en PDF</a>
+        <a class="btn secondary" href="https://github.com/Santiagoandres2/portafolio-business-intelligence/blob/main/Proyecto%202%20precios%20de%20medicamentos/INFORME_EJECUTIVO.md" target="_blank">Leer Informe Ejecutivo</a>
+        <a class="btn secondary" href="https://github.com/Santiagoandres2/portafolio-business-intelligence/tree/main/Proyecto%202%20precios%20de%20medicamentos" target="_blank">Ver código y SQL</a>
+      </div>
+    </div>
+
     <h2 class="section-title">Contacto</h2>
     <div class="card">
       <div class="contact-grid">

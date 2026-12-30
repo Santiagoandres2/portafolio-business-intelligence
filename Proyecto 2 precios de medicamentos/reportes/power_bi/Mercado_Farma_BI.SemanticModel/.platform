@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Mercado_Farma_BI"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "0930311e-75ba-4c2c-8331-765db6af6dc4"
+  }
+}

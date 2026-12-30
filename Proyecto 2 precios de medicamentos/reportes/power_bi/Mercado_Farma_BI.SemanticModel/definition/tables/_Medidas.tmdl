@@ -1,0 +1,97 @@
+table _Medidas
+	lineageTag: f2000000-0000-4000-8000-000000000000
+
+	measure 'Total CUMs Regulados' = COUNTROWS(Fact_Precios_Maximos)
+		formatString: #,0
+		lineageTag: f2000001-0000-4000-8000-000000000001
+
+	measure 'CUMs Regulado Comercial' = CALCULATE([Total CUMs Regulados], Fact_Precios_Maximos[es_regulado_comercial] = "Sí")
+		formatString: #,0
+		lineageTag: f2000002-0000-4000-8000-000000000002
+
+	measure '% Regulado Comercial' = DIVIDE([CUMs Regulado Comercial], [Total CUMs Regulados], 0)
+		formatString: 0.0%
+		lineageTag: f2000003-0000-4000-8000-000000000003
+
+	measure 'Mediana Precio Institucional' = MEDIAN(Fact_Precios_Maximos[precio_institucional])
+		formatString: \$#,0
+		lineageTag: f2000004-0000-4000-8000-000000000004
+
+	measure 'Mediana Precio Comercial' = MEDIAN(Fact_Precios_Maximos[precio_comercial_prim_sec])
+		formatString: \$#,0
+		lineageTag: f2000005-0000-4000-8000-000000000005
+
+	measure 'Margen IPS Promedio %' = AVERAGE(Fact_Precios_Maximos[porcentaje_margen_ips]) / 100
+		formatString: 0.0%
+		lineageTag: f2000006-0000-4000-8000-000000000006
+
+	measure 'Brecha Comercial vs Inst %' = AVERAGE(Fact_Precios_Maximos[brecha_comercial_inst_pct]) / 100
+		formatString: 0.0%
+		lineageTag: f2000007-0000-4000-8000-000000000007
+
+	measure 'Total Mercados Relevantes' = DISTINCTCOUNT(Fact_Precios_Maximos[id_mercado])
+		formatString: #,0
+		lineageTag: f2000008-0000-4000-8000-000000000008
+
+	measure 'Presentaciones Termometro' = COUNTROWS(Fact_Termometro)
+		formatString: #,0
+		lineageTag: f2000009-0000-4000-8000-000000000009
+
+	measure 'Mediana Precio Unitario' = MEDIAN(Fact_Termometro[precio_unitario])
+		formatString: \$#,0
+		lineageTag: f2000010-0000-4000-8000-000000000010
+
+	measure 'Presentaciones Factor Alto' = CALCULATE([Presentaciones Termometro], Dim_Factor_Precio[factor_precio] = "Alto")
+		formatString: #,0
+		lineageTag: f2000011-0000-4000-8000-000000000011
+
+	measure '% Portafolio Factor Alto' = DIVIDE([Presentaciones Factor Alto], [Presentaciones Termometro], 0)
+		formatString: 0.0%
+		lineageTag: f2000012-0000-4000-8000-000000000012
+
+	measure 'Total Fabricantes' = DISTINCTCOUNT(Fact_Termometro[id_fabricante])
+		formatString: #,0
+		lineageTag: f2000013-0000-4000-8000-000000000013
+
+	measure 'Moleculas Compartidas' =
+			CALCULATE(
+				COUNTROWS(Dim_Principio_Activo),
+				Dim_Principio_Activo[esta_regulado_cnpmdm] = 1,
+				Dim_Principio_Activo[esta_en_termometro] = 1
+			)
+		formatString: #,0
+		lineageTag: f2000014-0000-4000-8000-000000000014
+
+	measure 'Ratio Dispersion Max-Min' = DIVIDE(MAX(Fact_Termometro[precio_unitario]), MIN(Fact_Termometro[precio_unitario]), 0)
+		formatString: 0.0"x"
+		lineageTag: f2000015-0000-4000-8000-000000000015
+
+	measure 'Precio Maximo Unitario' = MAX(Fact_Termometro[precio_unitario])
+		formatString: \$#,0
+		lineageTag: f2000016-0000-4000-8000-000000000016
+
+	measure 'Precio Minimo Unitario' = CALCULATE(MIN(Fact_Termometro[precio_unitario]), Fact_Termometro[precio_unitario] >= 10)
+		formatString: \$#,0.00
+		lineageTag: f2000017-0000-4000-8000-000000000017
+
+	measure 'Precio Maximo Institucional' = MAX(Fact_Precios_Maximos[precio_institucional])
+		formatString: \$#,0
+		lineageTag: f2000018-0000-4000-8000-000000000018
+
+	column Columna1
+		dataType: string
+		isHidden
+		lineageTag: f2000099-0000-4000-8000-000000000099
+		summarizeBy: none
+		sourceColumn: Columna1
+
+	partition _Medidas = m
+		mode: import
+		source =
+				let
+				  Origen = #table(type table [Columna1 = text], {})
+				in
+				  Origen
+
+	annotation PBI_ResultType = Table
+

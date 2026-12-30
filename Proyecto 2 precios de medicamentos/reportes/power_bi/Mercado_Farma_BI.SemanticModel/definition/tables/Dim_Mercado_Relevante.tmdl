@@ -1,0 +1,67 @@
+table Dim_Mercado_Relevante
+	lineageTag: 005d5f96-ff7a-45f5-ac65-03836d2b3509
+
+	column id_mercado
+		dataType: int64
+		formatString: 0
+		lineageTag: 2244fcbf-c9d4-4be6-8957-c7dbfa37c967
+		summarizeBy: none
+		sourceColumn: id_mercado
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_mr
+		dataType: int64
+		formatString: 0
+		lineageTag: 4d71a306-09a5-4480-ab59-f25ff0193c3d
+		summarizeBy: none
+		sourceColumn: id_mr
+
+		annotation SummarizationSetBy = Automatic
+
+	column mercado_relevante
+		dataType: string
+		lineageTag: 3a8e7736-4b20-4a2e-b061-936b45aa4ba9
+		summarizeBy: none
+		sourceColumn: mercado_relevante
+
+		annotation SummarizationSetBy = Automatic
+
+	column forma_farmaceutica
+		dataType: string
+		lineageTag: af8475ea-998b-4fa5-b1f6-2d47f65a240f
+		summarizeBy: none
+		sourceColumn: forma_farmaceutica
+
+		annotation SummarizationSetBy = Automatic
+
+	column via_administracion
+		dataType: string
+		lineageTag: e737eeeb-9e4a-404f-8488-eefbf3558511
+		summarizeBy: none
+		sourceColumn: via_administracion
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_principio_activo
+		dataType: int64
+		formatString: 0
+		lineageTag: 3013b789-2f1e-4835-9a54-adc76b6bf855
+		summarizeBy: none
+		sourceColumn: id_principio_activo
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Mercado_Relevante = m
+		mode: import
+		source =
+				let
+				  Origen = Excel.Workbook(File.Contents("C:\Users\santi\OneDrive\Desktop\Proyectos Datos\Proyecto 2 precios de medicamentos\reportes\power_bi\Modelo_Mercado_Farma_PowerBI.xlsx"), null, true),
+				  #"Navegación 1" = Origen{[Item = "Dim_Mercado_Relevante", Kind = "Sheet"]}[Data],
+				  #"Encabezados promovidos" = Table.PromoteHeaders(#"Navegación 1", [PromoteAllScalars = true]),
+				  #"Tipo de columna cambiado" = Table.TransformColumnTypes(#"Encabezados promovidos", {{"id_mercado", Int64.Type}, {"id_mr", Int64.Type}, {"mercado_relevante", type text}, {"forma_farmaceutica", type text}, {"via_administracion", type text}, {"id_principio_activo", Int64.Type}}, "es")
+				in
+				  #"Tipo de columna cambiado"
+
+	annotation PBI_ResultType = Table
+

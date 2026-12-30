@@ -1,0 +1,33 @@
+table Dim_Fabricante
+	lineageTag: 2f50345c-ec28-4ef2-b65e-18f4395e495d
+
+	column id_fabricante
+		dataType: int64
+		formatString: 0
+		lineageTag: 9743c38e-6fc4-42e0-aa32-59afbfbf814e
+		summarizeBy: none
+		sourceColumn: id_fabricante
+
+		annotation SummarizationSetBy = Automatic
+
+	column fabricante
+		dataType: string
+		lineageTag: 2cb01213-0223-4029-a6f0-15de87a68959
+		summarizeBy: none
+		sourceColumn: fabricante
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Fabricante = m
+		mode: import
+		source =
+				let
+				  Origen = Excel.Workbook(File.Contents("C:\Users\santi\OneDrive\Desktop\Proyectos Datos\Proyecto 2 precios de medicamentos\reportes\power_bi\Modelo_Mercado_Farma_PowerBI.xlsx"), null, true),
+				  #"Navegación 1" = Origen{[Item = "Dim_Fabricante", Kind = "Sheet"]}[Data],
+				  #"Encabezados promovidos" = Table.PromoteHeaders(#"Navegación 1", [PromoteAllScalars = true]),
+				  #"Tipo de columna cambiado" = Table.TransformColumnTypes(#"Encabezados promovidos", {{"id_fabricante", Int64.Type}, {"fabricante", type text}}, "es")
+				in
+				  #"Tipo de columna cambiado"
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,43 @@
+table Dim_Factor_Precio
+	lineageTag: a05a5dd5-7efd-430b-94ca-e29c0125a1ab
+
+	column numerofactor
+		dataType: int64
+		formatString: 0
+		lineageTag: a7cb4975-cb3e-4a6c-941d-e94046e516c3
+		summarizeBy: none
+		sourceColumn: numerofactor
+
+		annotation SummarizationSetBy = Automatic
+
+	column factor_precio
+		dataType: string
+		lineageTag: fbb059b5-c621-4dd7-9c60-f227eb3836e4
+		summarizeBy: none
+		sourceColumn: factor_precio
+		sortByColumn: orden_factor
+
+		annotation SummarizationSetBy = Automatic
+
+	column orden_factor
+		dataType: int64
+		formatString: 0
+		lineageTag: 83e4fb9e-5da6-4361-bfb9-2c891ef4bfcf
+		summarizeBy: none
+		sourceColumn: orden_factor
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Factor_Precio = m
+		mode: import
+		source =
+				let
+				  Origen = Excel.Workbook(File.Contents("C:\Users\santi\OneDrive\Desktop\Proyectos Datos\Proyecto 2 precios de medicamentos\reportes\power_bi\Modelo_Mercado_Farma_PowerBI.xlsx"), null, true),
+				  #"Navegación 1" = Origen{[Item = "Dim_Factor_Precio", Kind = "Sheet"]}[Data],
+				  #"Encabezados promovidos" = Table.PromoteHeaders(#"Navegación 1", [PromoteAllScalars = true]),
+				  #"Tipo de columna cambiado" = Table.TransformColumnTypes(#"Encabezados promovidos", {{"numerofactor", Int64.Type}, {"factor_precio", type text}, {"orden_factor", Int64.Type}}, "es")
+				in
+				  #"Tipo de columna cambiado"
+
+	annotation PBI_ResultType = Table
+

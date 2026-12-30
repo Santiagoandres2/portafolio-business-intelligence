@@ -1,0 +1,32 @@
+model Model
+	culture: es-ES
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: es-CO
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+/// Errores en las consultas cargadas en 30/12/2026 2:52:32 p. m..
+queryGroup 'Errores en las consultas: 30/12/2026 2:52:32 p  m'
+
+	annotation PBI_QueryGroupOrder = 0
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["Fact_Precios_Maximos","Fact_Termometro","Dim_Principio_Activo","Dim_Mercado_Relevante","Dim_Fabricante","Dim_Factor_Precio","_Medidas","Errores en Dim_Mercado_Relevante"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table Fact_Precios_Maximos
+ref table Fact_Termometro
+ref table Dim_Principio_Activo
+ref table Dim_Mercado_Relevante
+ref table Dim_Fabricante
+ref table Dim_Factor_Precio
+ref table _Medidas
+ref table DateTableTemplate_ef36f8cc-ff39-4ac8-8172-c181d4129d8f
+ref table LocalDateTable_4de7f540-4ea7-40f5-a9f2-3d94afb62969
+
+ref cultureInfo es-ES
+

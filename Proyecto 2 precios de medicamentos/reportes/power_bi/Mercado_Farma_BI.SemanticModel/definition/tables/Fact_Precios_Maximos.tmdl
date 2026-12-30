@@ -1,0 +1,240 @@
+table Fact_Precios_Maximos
+	lineageTag: bbd00872-c653-4223-8237-8ea5c5acea1f
+
+	column id_registro
+		dataType: int64
+		formatString: 0
+		lineageTag: dc31a882-ca5d-463f-bdfc-1823d67faa09
+		summarizeBy: sum
+		sourceColumn: id_registro
+
+		annotation SummarizationSetBy = Automatic
+
+	column cum_ium
+		dataType: string
+		lineageTag: 5d6e9526-1bf7-4b46-81eb-a3f347a0fc82
+		summarizeBy: none
+		sourceColumn: cum_ium
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_mercado
+		dataType: int64
+		formatString: 0
+		lineageTag: 7dcfbb70-f5be-4967-9438-050a5c698bd0
+		summarizeBy: none
+		sourceColumn: id_mercado
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_mr
+		dataType: string
+		lineageTag: 9a9b1fba-1400-4587-88b2-d8de92e4b233
+		summarizeBy: none
+		sourceColumn: id_mr
+
+		annotation SummarizationSetBy = Automatic
+
+	column mercado_relevante
+		dataType: string
+		lineageTag: be98ec70-4bc6-4478-bc62-c3cd301f65cd
+		summarizeBy: none
+		sourceColumn: mercado_relevante
+
+		annotation SummarizationSetBy = Automatic
+
+	column forma_farmaceutica
+		dataType: string
+		lineageTag: 873947fa-7c07-4d6f-b668-70981ab0b299
+		summarizeBy: none
+		sourceColumn: forma_farmaceutica
+
+		annotation SummarizationSetBy = Automatic
+
+	column via_administracion
+		dataType: string
+		lineageTag: 04088ffc-eb93-46df-a827-2fecb426583d
+		summarizeBy: none
+		sourceColumn: via_administracion
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_principio_activo
+		dataType: int64
+		formatString: 0
+		lineageTag: 6b778c70-9f35-4ce7-a02f-5821440c68df
+		summarizeBy: none
+		sourceColumn: id_principio_activo
+
+		annotation SummarizationSetBy = Automatic
+
+	column principio_activo
+		dataType: string
+		lineageTag: 489d807d-0a57-4e34-a9c3-bb63903d6202
+		summarizeBy: none
+		sourceColumn: principio_activo
+
+		annotation SummarizationSetBy = Automatic
+
+	column medicamento
+		dataType: string
+		lineageTag: 7b66de74-bc8d-4888-8e62-21b8f948a695
+		summarizeBy: none
+		sourceColumn: medicamento
+
+		annotation SummarizationSetBy = Automatic
+
+	column cantidad_unidad
+		dataType: double
+		lineageTag: 88b9badc-8bd6-430c-81b9-63956dc620e0
+		summarizeBy: sum
+		sourceColumn: cantidad_unidad
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column unidad_medida
+		dataType: string
+		lineageTag: 22965d5e-f151-44a1-a091-87b1c8ef0732
+		summarizeBy: none
+		sourceColumn: unidad_medida
+
+		annotation SummarizationSetBy = Automatic
+
+	column precio_institucional
+		dataType: double
+		lineageTag: 4fea7637-904a-4ebf-9564-09ab536aa165
+		summarizeBy: sum
+		sourceColumn: precio_institucional
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column margen_ips
+		dataType: double
+		lineageTag: c4c99525-ddc5-437e-b2be-e16a283243b2
+		summarizeBy: sum
+		sourceColumn: margen_ips
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column porcentaje_margen_ips
+		dataType: double
+		lineageTag: 906a021b-9e87-4fa2-a648-710c252e6f62
+		summarizeBy: sum
+		sourceColumn: porcentaje_margen_ips
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column precio_inst_por_unidad
+		dataType: double
+		lineageTag: 8553a46b-a4ad-4a58-9b39-4fc095826a67
+		summarizeBy: sum
+		sourceColumn: precio_inst_por_unidad
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column precio_comercial_prim_sec
+		dataType: double
+		lineageTag: fa1f9e48-fbf2-4d3b-a21a-a28e305e7d99
+		summarizeBy: sum
+		sourceColumn: precio_comercial_prim_sec
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column es_regulado_comercial
+		dataType: string
+		lineageTag: 2c46c672-afb2-4f6b-93c5-2fc3f2b11c96
+		summarizeBy: none
+		sourceColumn: es_regulado_comercial
+
+		annotation SummarizationSetBy = Automatic
+
+	column brecha_comercial_inst_cop
+		dataType: double
+		lineageTag: 0e03000c-5f7b-45cd-8d5d-8ba4f8b83705
+		summarizeBy: sum
+		sourceColumn: brecha_comercial_inst_cop
+
+		annotation SummarizationSetBy = Automatic
+
+	column brecha_comercial_inst_pct
+		dataType: double
+		lineageTag: 90539209-0355-4521-82d5-6a201ca835c6
+		summarizeBy: sum
+		sourceColumn: brecha_comercial_inst_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column precio_comercial_final
+		dataType: double
+		lineageTag: dd518a13-26e1-4337-a1d5-48ae35640dcf
+		summarizeBy: sum
+		sourceColumn: precio_comercial_final
+
+		annotation SummarizationSetBy = Automatic
+
+	column circular_cnpmdm
+		dataType: string
+		lineageTag: 148cbf70-b717-4c50-874e-aeedf30f7c8f
+		summarizeBy: none
+		sourceColumn: circular_cnpmdm
+
+		annotation SummarizationSetBy = Automatic
+
+	column fecha_inicio_vigencia
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: f55a6ad0-a89d-49c8-b2a1-090e61d8abbb
+		summarizeBy: none
+		sourceColumn: fecha_inicio_vigencia
+
+		variation Variation
+			isDefault
+			relationship: 65c9cd03-9e3a-4701-9f79-b11452c5a124
+			defaultHierarchy: LocalDateTable_4de7f540-4ea7-40f5-a9f2-3d94afb62969.'Jerarquía de fechas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column anio_vigencia
+		dataType: int64
+		formatString: 0
+		lineageTag: 00ce54bf-1c4b-42f9-a6e1-a7d23c044f31
+		summarizeBy: sum
+		sourceColumn: anio_vigencia
+
+		annotation SummarizationSetBy = Automatic
+
+	column ajuste
+		dataType: string
+		lineageTag: deba695c-3f7c-4cb5-98c2-cf515d1e70d1
+		summarizeBy: none
+		sourceColumn: ajuste
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Fact_Precios_Maximos = m
+		mode: import
+		source =
+				let
+				  Origen = Excel.Workbook(File.Contents("C:\Users\santi\OneDrive\Desktop\Proyectos Datos\Proyecto 2 precios de medicamentos\reportes\power_bi\Modelo_Mercado_Farma_PowerBI.xlsx"), null, true),
+				  #"Navegación 1" = Origen{[Item = "Fact_Precios_Maximos", Kind = "Sheet"]}[Data],
+				  #"Encabezados promovidos" = Table.PromoteHeaders(#"Navegación 1", [PromoteAllScalars = true]),
+				  #"Tipo de columna cambiado" = Table.TransformColumnTypes(#"Encabezados promovidos", {{"id_registro", Int64.Type}, {"cum_ium", type text}, {"id_mercado", Int64.Type}, {"id_mr", type text}, {"mercado_relevante", type text}, {"forma_farmaceutica", type text}, {"via_administracion", type text}, {"id_principio_activo", Int64.Type}, {"principio_activo", type text}, {"medicamento", type text}, {"cantidad_unidad", type number}, {"unidad_medida", type text}, {"precio_institucional", type number}, {"margen_ips", type number}, {"porcentaje_margen_ips", type number}, {"precio_inst_por_unidad", type number}, {"precio_comercial_prim_sec", type number}, {"es_regulado_comercial", type text}, {"brecha_comercial_inst_cop", type number}, {"brecha_comercial_inst_pct", type number}, {"precio_comercial_final", type number}, {"circular_cnpmdm", type text}, {"fecha_inicio_vigencia", type date}, {"anio_vigencia", Int64.Type}, {"ajuste", type text}}, "es")
+				in
+				  #"Tipo de columna cambiado"
+
+	annotation PBI_ResultType = Table
+
