@@ -63,7 +63,10 @@ Las medidas principales del modelo semántico incluyen:
 ### Dashboard Power BI — Página 2: Alertas Tempranas y Riesgo Académico
 ![Dashboard Power BI - Alertas y Riesgo](./reportes/power_bi/dashboard_pagina_2.png)
 
-📄 **[Descargar Dashboard Completo en PDF](./reportes/power_bi/Dashboard_Estudiantes_BI.pdf)**
+📄 **[Descargar Dashboard Power BI en PDF](./reportes/power_bi/Dashboard_Estudiantes_BI.pdf)** · 📥 **[Descargar Dashboard Interactivo en Excel (`Dashboard_Estudiantes_Pro_v2.xlsx`)](./reportes/Dashboard_Estudiantes_Pro_v2.xlsx)**
+
+### Versión Interactiva en Excel Avanzado (`Dashboard_Estudiantes_Pro_v2.xlsx`)
+![Dashboard Estudiantes Pro v2 en Excel](./reportes/dashboard_estudiantes_excel.png)
 
 ### Gráficas de Análisis Exploratorio (Python)
 | Matrículas por Mes | Deserción por Grado | ICFES por Jornada y Beca |
