@@ -25,8 +25,18 @@
     header {
       background: linear-gradient(135deg, var(--indigo-dark), var(--indigo));
       color: #fff;
-      padding: 3.5rem 1.5rem;
+      padding: 3rem 1.5rem 3.25rem;
       text-align: center;
+    }
+    .avatar {
+      width: 132px;
+      height: 132px;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center top;
+      border: 3px solid rgba(255,255,255,0.85);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.28);
+      margin-bottom: 1rem;
     }
     header h1 { font-size: 2.15rem; margin-bottom: 0.4rem; }
     header .author { font-size: 1.2rem; font-weight: 600; color: #c7d2fe; margin-bottom: 0.9rem; }
@@ -174,6 +184,7 @@
 </head>
 <body>
   <header>
+    <img class="avatar" src="./assets/foto_perfil.png" alt="Santiago Andrés Mesa Serrano" />
     <h1>Santiago Andrés Mesa Serrano</h1>
     <div class="author">Portafolio de Business Intelligence &amp; Analítica de Datos</div>
     <p>
