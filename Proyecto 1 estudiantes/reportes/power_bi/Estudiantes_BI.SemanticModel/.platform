@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Estudiantes_BI"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "4dd94542-c457-4ea9-964b-74234d99e1ca"
+  }
+}

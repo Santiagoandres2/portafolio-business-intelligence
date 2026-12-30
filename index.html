@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portafolio Business Intelligence | Santiago Andrés Mesa Serrano</title>
+  <style>
+    :root {
+      --bg: #f3f4f6;
+      --card: #ffffff;
+      --indigo: #312e81;
+      --indigo-dark: #1e1b4b;
+      --teal: #0d9488;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    header {
+      background: linear-gradient(135deg, var(--indigo-dark), var(--indigo));
+      color: #fff;
+      padding: 3.5rem 1.5rem;
+      text-align: center;
+    }
+    header h1 { font-size: 2.1rem; margin-bottom: 0.5rem; }
+    header p { max-width: 720px; margin: 0 auto 1.25rem; color: #e0e7ff; }
+    .badges { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; }
+    .badge {
+      background: rgba(255,255,255,0.14);
+      border: 1px solid rgba(255,255,255,0.25);
+      padding: 0.3rem 0.8rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+    }
+    main { max-width: 1100px; margin: 2rem auto; padding: 0 1.25rem 3rem; }
+    .section-title {
+      font-size: 1.35rem;
+      color: var(--indigo-dark);
+      margin-bottom: 1rem;
+      border-left: 4px solid var(--teal);
+      padding-left: 0.75rem;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 1rem;
+      margin: 1.25rem 0;
+    }
+    .kpi {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem;
+      text-align: center;
+    }
+    .kpi .label { font-size: 0.82rem; color: var(--muted); }
+    .kpi .val { font-size: 1.65rem; font-weight: 700; color: var(--indigo); margin-top: 0.25rem; }
+    .kpi.alert .val { color: #dc2626; }
+    .kpi.teal .val { color: var(--teal); }
+    .pipeline {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+    .step {
+      background: #f8fafc;
+      border-top: 3px solid var(--indigo);
+      border-radius: 8px;
+      padding: 1rem;
+    }
+    .step h3 { font-size: 1rem; color: var(--indigo-dark); margin-bottom: 0.35rem; }
+    .step p { font-size: 0.9rem; color: var(--muted); }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.25rem; }
+    .btn {
+      display: inline-block;
+      padding: 0.6rem 1.1rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      background: var(--indigo);
+      color: #fff;
+    }
+    .btn.secondary { background: var(--teal); }
+    footer { text-align: center; color: var(--muted); font-size: 0.85rem; padding: 1.5rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Santiago Andrés Mesa Serrano</h1>
+    <p>Portafolio de Business Intelligence &amp; Analítica de Datos — SQL, Python, Modelado Estrella y Power BI</p>
+    <div class="badges">
+      <span class="badge">MySQL</span>
+      <span class="badge">Python (ETL &amp; Pandas)</span>
+      <span class="badge">Power BI &amp; DAX</span>
+      <span class="badge">Modelado Estrella</span>
+      <span class="badge">Excel Avanzado</span>
+    </div>
+  </header>
+
+  <main>
+    <h2 class="section-title">Proyecto 1: BI Académico, Deserción y Riesgo Estudiantil 2026</h2>
+    <div class="card">
+      <p>
+        Solución <strong>End-to-End de Business Intelligence</strong> sobre <strong>8,634 registros</strong> estudiantiles para monitorear matrícula,
+        desempeño académico, resultados ICFES, deserción escolar y detección temprana de estudiantes activos en riesgo crítico.
+      </p>
+
+      <div class="kpi-grid">
+        <div class="kpi"><div class="label">Total Estudiantes</div><div class="val">8,634</div></div>
+        <div class="kpi"><div class="label">Tasa de Deserción</div><div class="val">25.2%</div></div>
+        <div class="kpi"><div class="label">Promedio Notas</div><div class="val">3.50</div></div>
+        <div class="kpi"><div class="label">Asistencia</div><div class="val">80.4%</div></div>
+        <div class="kpi teal"><div class="label">ICFES 2026</div><div class="val">327.2</div></div>
+        <div class="kpi alert"><div class="label">Activos Riesgo Crítico</div><div class="val">1,011</div></div>
+      </div>
+
+      <div class="pipeline">
+        <div class="step">
+          <h3>1. Base de Datos (MySQL)</h3>
+          <p>Vista analítica <code>vw_estudiantes_bi.sql</code> con consolidación de variables académicas, socioeconómicas y de asistencia.</p>
+        </div>
+        <div class="step">
+          <h3>2. ETL &amp; Modelo Estrella (Python)</h3>
+          <p>Limpieza, normalización y construcción de <code>Fact_Estudiantes</code>, <code>Dim_Calendario</code> y <code>Dim_Grado</code>.</p>
+        </div>
+        <div class="step">
+          <h3>3. Power BI &amp; DAX</h3>
+          <p>12 medidas DAX en <code>_Medidas</code> y dashboard de 2 páginas: <em>Resumen Ejecutivo</em> y <em>Alertas y Riesgo</em>.</p>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <a class="btn" href="https://github.com/Santiagoandres2/portafolio-business-intelligence/tree/main/Proyecto%201%20estudiantes" target="_blank">Ver código y documentación</a>
+        <a class="btn secondary" href="https://github.com/Santiagoandres2/portafolio-business-intelligence" target="_blank">Repositorio completo</a>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    Portafolio Business Intelligence · Santiago Andrés Mesa Serrano · 2026
+  </footer>
+</body>
+</html>

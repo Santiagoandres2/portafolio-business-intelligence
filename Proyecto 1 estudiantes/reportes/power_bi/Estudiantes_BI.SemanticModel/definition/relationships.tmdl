@@ -1,0 +1,13 @@
+relationship AutoDetected_1f0a6592-e3a8-44ef-880a-b7e408e2301a
+	fromColumn: Fact_Estudiantes.grado
+	toColumn: Dim_Grado.grado
+
+relationship 7b4e9c12-3a41-4d8e-9b21-1c5f8a2e6d01
+	fromColumn: Fact_Estudiantes.fecha_matricula
+	toColumn: Dim_Calendario.fecha
+
+relationship 0f592916-48b1-4074-9536-487234ed4b0b
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Dim_Calendario.fecha
+	toColumn: LocalDateTable_7dd8b92b-6dcb-4f26-b35d-b645ecb1994b.Date
+

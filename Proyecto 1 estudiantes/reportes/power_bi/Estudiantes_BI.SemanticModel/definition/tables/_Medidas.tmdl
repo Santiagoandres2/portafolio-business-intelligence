@@ -1,0 +1,78 @@
+table _Medidas
+	lineageTag: 9f1c2b3a-4d5e-4f6a-8b7c-1d2e3f4a5b6c
+
+	measure 'Total Estudiantes' = COUNTROWS(Fact_Estudiantes)
+		formatString: #,0
+		lineageTag: a1000001-0000-4000-8000-000000000001
+
+	measure 'Estudiantes Activos' = CALCULATE([Total Estudiantes], Fact_Estudiantes[estado] = "Activo")
+		formatString: #,0
+		lineageTag: a1000002-0000-4000-8000-000000000002
+
+	measure 'Estudiantes Retirados' = CALCULATE([Total Estudiantes], Fact_Estudiantes[estado] = "Retirado")
+		formatString: #,0
+		lineageTag: a1000003-0000-4000-8000-000000000003
+
+	measure 'Tasa Desercion %' = DIVIDE([Estudiantes Retirados], [Total Estudiantes], 0)
+		formatString: 0.0%
+		lineageTag: a1000004-0000-4000-8000-000000000004
+
+	measure 'Tasa Retencion %' = DIVIDE([Estudiantes Activos], [Total Estudiantes], 0)
+		formatString: 0.0%
+		lineageTag: a1000005-0000-4000-8000-000000000005
+
+	measure 'Promedio Notas' = AVERAGE(Fact_Estudiantes[promedio_notas])
+		formatString: 0.00
+		lineageTag: a1000006-0000-4000-8000-000000000006
+
+	measure 'Promedio Asistencia %' = AVERAGE(Fact_Estudiantes[porcentaje_asistencia]) / 100
+		formatString: 0.0%
+		lineageTag: a1000007-0000-4000-8000-000000000007
+
+	measure 'Promedio ICFES 2026' = AVERAGE(Fact_Estudiantes[puntaje_icfes_2026])
+		formatString: 0.0
+		lineageTag: a1000008-0000-4000-8000-000000000008
+
+	measure 'Estudiantes en Riesgo' = CALCULATE([Total Estudiantes], Fact_Estudiantes[riesgo_academico] = "Sí")
+		formatString: #,0
+		lineageTag: a1000009-0000-4000-8000-000000000009
+
+	measure 'Indice Riesgo %' = DIVIDE([Estudiantes en Riesgo], [Total Estudiantes], 0)
+		formatString: 0.0%
+		lineageTag: a1000010-0000-4000-8000-000000000010
+
+	measure 'Activos en Riesgo Critico' =
+			CALCULATE(
+				[Total Estudiantes],
+				Fact_Estudiantes[estado] = "Activo",
+				Fact_Estudiantes[riesgo_critico] = "Sí"
+			)
+		formatString: #,0
+		lineageTag: a1000011-0000-4000-8000-000000000011
+
+	measure 'Cobertura Becas %' =
+			DIVIDE(
+				CALCULATE([Total Estudiantes], Fact_Estudiantes[tiene_beca] = "Sí"),
+				[Total Estudiantes],
+				0
+			)
+		formatString: 0.0%
+		lineageTag: a1000012-0000-4000-8000-000000000012
+
+	column Columna1
+		dataType: string
+		isHidden
+		lineageTag: a1000099-0000-4000-8000-000000000099
+		summarizeBy: none
+		sourceColumn: Columna1
+
+	partition _Medidas = m
+		mode: import
+		source =
+				let
+				  Origen = #table(type table [Columna1 = text], {})
+				in
+				  Origen
+
+	annotation PBI_ResultType = Table
+

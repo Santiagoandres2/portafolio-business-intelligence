@@ -1,0 +1,75 @@
+table Dim_Calendario
+	lineageTag: 831fd4c4-7033-4714-bdd3-24d2d3db82e6
+
+	column fecha
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 15ee6125-d31f-4498-967b-0cf2cd5dc775
+		summarizeBy: none
+		sourceColumn: fecha
+
+		variation Variation
+			isDefault
+			relationship: 0f592916-48b1-4074-9536-487234ed4b0b
+			defaultHierarchy: LocalDateTable_7dd8b92b-6dcb-4f26-b35d-b645ecb1994b.'Jerarquía de fechas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column anio
+		dataType: int64
+		formatString: 0
+		lineageTag: dc4a63ca-1f67-4483-b6e2-955b54527ebd
+		summarizeBy: sum
+		sourceColumn: anio
+
+		annotation SummarizationSetBy = Automatic
+
+	column mes_num
+		dataType: int64
+		formatString: 0
+		lineageTag: 6bfd0f0a-141a-4969-bd9c-053ce0eeadb8
+		summarizeBy: sum
+		sourceColumn: mes_num
+
+		annotation SummarizationSetBy = Automatic
+
+	column mes_corto
+		dataType: string
+		lineageTag: 812dbb41-06ba-4ae9-9b11-4ee840a46635
+		summarizeBy: none
+		sourceColumn: mes_corto
+		sortByColumn: mes_num
+
+		annotation SummarizationSetBy = Automatic
+
+	column trimestre
+		dataType: string
+		lineageTag: e2ca8100-c596-4192-a1bf-284cdcd6f550
+		summarizeBy: none
+		sourceColumn: trimestre
+
+		annotation SummarizationSetBy = Automatic
+
+	column dia_semana
+		dataType: string
+		lineageTag: 9620ecf1-cbac-42b0-9420-143e65fdb70c
+		summarizeBy: none
+		sourceColumn: dia_semana
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Calendario = m
+		mode: import
+		source =
+				let
+				  Origen = Excel.Workbook(File.Contents("C:\Users\santi\OneDrive\Desktop\Proyectos Datos\Proyecto 1 estudiantes\reportes\power_bi\Modelo_Estudiantes_PowerBI.xlsx"), null, true),
+				  #"Navegación 1" = Origen{[Item = "Dim_Calendario", Kind = "Sheet"]}[Data],
+				  #"Encabezados promovidos" = Table.PromoteHeaders(#"Navegación 1", [PromoteAllScalars = true]),
+				  #"Tipo de columna cambiado" = Table.TransformColumnTypes(#"Encabezados promovidos", {{"fecha", type date}, {"anio", Int64.Type}, {"mes_num", Int64.Type}, {"mes_corto", type text}, {"trimestre", type text}, {"dia_semana", type text}}, "es")
+				in
+				  #"Tipo de columna cambiado"
+
+	annotation PBI_ResultType = Table
+

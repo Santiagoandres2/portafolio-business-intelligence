@@ -1,0 +1,213 @@
+table Fact_Estudiantes
+	lineageTag: 244da0cc-21e1-4017-a3bf-6afa41ef82aa
+
+	column id_estudiante
+		dataType: int64
+		formatString: 0
+		lineageTag: a3021215-01f1-4efc-96c8-ca38913bf0fa
+		summarizeBy: sum
+		sourceColumn: id_estudiante
+
+		annotation SummarizationSetBy = Automatic
+
+	column codigo_estudiante
+		dataType: string
+		lineageTag: 3846a34d-98a8-42a1-9a90-ba57a399b70d
+		summarizeBy: none
+		sourceColumn: codigo_estudiante
+
+		annotation SummarizationSetBy = Automatic
+
+	column nombre_completo
+		dataType: string
+		lineageTag: f18425d9-b52c-44b8-a9e6-95c09ae9d23d
+		summarizeBy: none
+		sourceColumn: nombre_completo
+
+		annotation SummarizationSetBy = Automatic
+
+	column institucion
+		dataType: string
+		lineageTag: f0b1293c-8b40-40ea-a30c-90673d73ebb7
+		summarizeBy: none
+		sourceColumn: institucion
+
+		annotation SummarizationSetBy = Automatic
+
+	column grado
+		dataType: int64
+		formatString: 0
+		lineageTag: 06b13740-5bbb-4b01-96a7-99b2ad9626dc
+		summarizeBy: none
+		sourceColumn: grado
+
+		annotation SummarizationSetBy = Automatic
+
+	column nivel_educativo
+		dataType: string
+		lineageTag: 94ae7944-f091-4558-b0c3-65a444018366
+		summarizeBy: none
+		sourceColumn: nivel_educativo
+
+		annotation SummarizationSetBy = Automatic
+
+	column grupo
+		dataType: string
+		lineageTag: 2b4c0cef-eaa6-4484-9b9a-48140d7d013d
+		summarizeBy: none
+		sourceColumn: grupo
+
+		annotation SummarizationSetBy = Automatic
+
+	column jornada
+		dataType: string
+		lineageTag: 5abd58fd-9e61-4a45-a5a8-2ab6ac5ba68c
+		summarizeBy: none
+		sourceColumn: jornada
+
+		annotation SummarizationSetBy = Automatic
+
+	column anio_academico
+		dataType: int64
+		formatString: 0
+		lineageTag: b3e78fa6-f27d-4ad0-98a6-8fc5c3ca7206
+		summarizeBy: sum
+		sourceColumn: anio_academico
+
+		annotation SummarizationSetBy = Automatic
+
+	column estado
+		dataType: string
+		lineageTag: afea382c-671f-48db-a20d-338cbb968c62
+		summarizeBy: none
+		sourceColumn: estado
+
+		annotation SummarizationSetBy = Automatic
+
+	column es_retirado
+		dataType: int64
+		formatString: 0
+		lineageTag: 4b3c8419-6433-483d-9e3a-bae8589fbf0d
+		summarizeBy: sum
+		sourceColumn: es_retirado
+
+		annotation SummarizationSetBy = Automatic
+
+	column fecha_matricula
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 54c6ce0c-bbef-4d2f-b625-85d86dc97c69
+		summarizeBy: none
+		sourceColumn: fecha_matricula
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column puntaje_icfes_2026
+		dataType: int64
+		formatString: 0
+		lineageTag: 7da58686-b5f8-43f4-b4f5-ae1059b25630
+		summarizeBy: sum
+		sourceColumn: puntaje_icfes_2026
+
+		annotation SummarizationSetBy = Automatic
+
+	column estrato
+		dataType: int64
+		formatString: 0
+		lineageTag: 74713272-e9a8-4d82-9bfc-5c3a7012989e
+		summarizeBy: sum
+		sourceColumn: estrato
+
+		annotation SummarizationSetBy = Automatic
+
+	column porcentaje_asistencia
+		dataType: double
+		lineageTag: 617ca25b-73ea-4249-83ec-809b760f0add
+		summarizeBy: sum
+		sourceColumn: porcentaje_asistencia
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column promedio_notas
+		dataType: double
+		lineageTag: 8fc8924f-599b-46ce-9726-6eb053c23377
+		summarizeBy: sum
+		sourceColumn: promedio_notas
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column rango_desempeno
+		dataType: string
+		lineageTag: 7e6e6505-dcbe-4d2d-b376-3bc56ec19118
+		summarizeBy: none
+		sourceColumn: rango_desempeno
+
+		annotation SummarizationSetBy = Automatic
+
+	column riesgo_academico
+		dataType: string
+		lineageTag: f4ffc4fd-ef64-4ccf-90b1-ce5cca9e1717
+		summarizeBy: none
+		sourceColumn: riesgo_academico
+
+		annotation SummarizationSetBy = Automatic
+
+	column tiene_beca
+		dataType: string
+		lineageTag: 60cdb917-556e-496c-ba2d-90ff7354ef20
+		summarizeBy: none
+		sourceColumn: tiene_beca
+
+		annotation SummarizationSetBy = Automatic
+
+	column medio_transporte
+		dataType: string
+		lineageTag: b72d8858-37fe-47cf-8de9-99f37d051596
+		summarizeBy: none
+		sourceColumn: medio_transporte
+
+		annotation SummarizationSetBy = Automatic
+
+	column mes_matricula
+		dataType: string
+		lineageTag: f7d40d24-aff4-492f-8d8b-81b2c3f2dd35
+		summarizeBy: none
+		sourceColumn: mes_matricula
+
+		annotation SummarizationSetBy = Automatic
+
+	column estrato_lbl
+		dataType: string
+		lineageTag: 09fe7566-8a85-454d-89a8-531e8b0d2ef3
+		summarizeBy: none
+		sourceColumn: estrato_lbl
+
+		annotation SummarizationSetBy = Automatic
+
+	column riesgo_critico
+		dataType: string
+		lineageTag: 317e5245-f4f6-43da-9b7b-0150353db1c3
+		summarizeBy: none
+		sourceColumn: riesgo_critico
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Fact_Estudiantes = m
+		mode: import
+		source =
+				let
+				  Origen = Excel.Workbook(File.Contents("C:\Users\santi\OneDrive\Desktop\Proyectos Datos\Proyecto 1 estudiantes\reportes\power_bi\Modelo_Estudiantes_PowerBI.xlsx"), null, true),
+				  #"Navegación 1" = Origen{[Item = "Fact_Estudiantes", Kind = "Sheet"]}[Data],
+				  #"Encabezados promovidos" = Table.PromoteHeaders(#"Navegación 1", [PromoteAllScalars = true]),
+				  #"Tipo de columna cambiado" = Table.TransformColumnTypes(#"Encabezados promovidos", {{"id_estudiante", Int64.Type}, {"codigo_estudiante", type text}, {"nombre_completo", type text}, {"institucion", type text}, {"grado", Int64.Type}, {"nivel_educativo", type text}, {"grupo", type text}, {"jornada", type text}, {"anio_academico", Int64.Type}, {"estado", type text}, {"es_retirado", Int64.Type}, {"fecha_matricula", type date}, {"puntaje_icfes_2026", Int64.Type}, {"estrato", Int64.Type}, {"porcentaje_asistencia", type number}, {"promedio_notas", type number}, {"rango_desempeno", type text}, {"riesgo_academico", type text}, {"tiene_beca", type text}, {"medio_transporte", type text}, {"mes_matricula", type text}, {"estrato_lbl", type text}, {"riesgo_critico", type text}}, "es")
+				in
+				  #"Tipo de columna cambiado"
+
+	annotation PBI_ResultType = Table
+
