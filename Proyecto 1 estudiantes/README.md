@@ -55,6 +55,18 @@ Las medidas principales del modelo semántico incluyen:
 
 ---
 
+## 📊 Evidencia Visual
+
+### Dashboard Power BI — Resumen Ejecutivo
+![Dashboard Power BI - Resumen Ejecutivo](./reportes/power_bi/Pagina%201.jpg)
+
+### Gráficas de Análisis Exploratorio (Python)
+| Matrículas por Mes | Deserción por Grado | ICFES por Jornada y Beca |
+| :---: | :---: | :---: |
+| ![Matrículas por Mes](./reportes/graficas/matriculas_por_mes.png) | ![Deserción por Grado](./reportes/graficas/desercion_por_grado.png) | ![ICFES por Jornada y Beca](./reportes/graficas/icfes_jornada_beca.png) |
+
+---
+
 ## 📁 Estructura de la Carpeta
 - `scripts/vw_estudiantes_bi.sql` — Vista SQL en MySQL.
 - `scripts/generar_excel_powerbi.py` — Script ETL que construye el modelo estrella.

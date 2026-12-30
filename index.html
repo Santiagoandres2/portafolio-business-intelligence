@@ -56,8 +56,8 @@
     }
     .kpi-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-      gap: 1rem;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 0.85rem;
       margin: 1.25rem 0;
     }
     .kpi {
@@ -97,6 +97,38 @@
       color: #fff;
     }
     .btn.secondary { background: var(--teal); }
+    .gallery { margin-top: 1.5rem; }
+    .gallery h3 { font-size: 1.05rem; color: var(--indigo-dark); margin: 1.25rem 0 0.75rem; }
+    .img-main {
+      width: 100%;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    }
+    .charts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1rem;
+      margin-top: 0.75rem;
+    }
+    .chart-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.75rem;
+      text-align: center;
+    }
+    .chart-box img {
+      width: 100%;
+      border-radius: 6px;
+      display: block;
+    }
+    .chart-box span {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 0.5rem;
+    }
     footer { text-align: center; color: var(--muted); font-size: 0.85rem; padding: 1.5rem; }
   </style>
 </head>
@@ -142,6 +174,27 @@
         <div class="step">
           <h3>3. Power BI &amp; DAX</h3>
           <p>12 medidas DAX en <code>_Medidas</code> y dashboard de 2 páginas: <em>Resumen Ejecutivo</em> y <em>Alertas y Riesgo</em>.</p>
+        </div>
+      </div>
+
+      <div class="gallery">
+        <h3>Dashboard Power BI — Página 1: Resumen Ejecutivo</h3>
+        <img class="img-main" src="./Proyecto%201%20estudiantes/reportes/power_bi/Pagina%201.jpg" alt="Dashboard Power BI - Resumen Ejecutivo" />
+
+        <h3>Análisis Exploratorio en Python (Matplotlib / Seaborn)</h3>
+        <div class="charts-grid">
+          <div class="chart-box">
+            <img src="./Proyecto%201%20estudiantes/reportes/graficas/matriculas_por_mes.png" alt="Matrículas por mes" />
+            <span>Evolución mensual de matrículas</span>
+          </div>
+          <div class="chart-box">
+            <img src="./Proyecto%201%20estudiantes/reportes/graficas/desercion_por_grado.png" alt="Deserción por grado" />
+            <span>Tasa de deserción por grado</span>
+          </div>
+          <div class="chart-box">
+            <img src="./Proyecto%201%20estudiantes/reportes/graficas/icfes_jornada_beca.png" alt="ICFES por jornada y beca" />
+            <span>Puntaje ICFES por jornada y beca</span>
+          </div>
         </div>
       </div>
 
