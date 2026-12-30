@@ -27,3 +27,11 @@ Sistema completo de BI educativo sobre **8,634 registros** de estudiantes (datos
 | **ETL & Análisis** | Python (`pandas`, `pymysql`, `openpyxl`, `matplotlib`, `seaborn`) |
 | **Business Intelligence** | Power BI Desktop, DAX, Modelo Estrella, Formato Proyecto (`.pbip` / TMDL) |
 | **Hojas de Cálculo** | Excel (Tablas estructuradas, Dashboards ejecutivos) |
+
+---
+
+## 📬 Contacto
+
+- **Ubicación:** Bogotá - Colombia
+- **Correos:** `smesas@unbosque.edu.co` · `santi30017@hotmail.com`
+- **WhatsApp:** [+57 321 703 7560](https://wa.me/573217037560) (Principal) · [+57 311 853 0511](https://wa.me/573118530511) (Secundario)

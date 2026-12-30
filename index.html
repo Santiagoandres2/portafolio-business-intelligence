@@ -39,6 +39,45 @@
       border-radius: 999px;
       font-size: 0.85rem;
     }
+    .contact-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.65rem 1.25rem;
+      margin-top: 1.35rem;
+      font-size: 0.9rem;
+      color: #e0e7ff;
+    }
+    .contact-bar a {
+      color: #ffffff;
+      text-decoration: none;
+      border-bottom: 1px solid rgba(255,255,255,0.35);
+      padding-bottom: 1px;
+    }
+    .contact-bar a:hover { border-bottom-color: #ffffff; }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1rem;
+    }
+    .contact-item {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem;
+    }
+    .contact-item strong {
+      display: block;
+      color: var(--indigo-dark);
+      margin-bottom: 0.35rem;
+      font-size: 0.92rem;
+    }
+    .contact-item a {
+      color: var(--indigo);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .contact-item a:hover { text-decoration: underline; }
     main { max-width: 1100px; margin: 2rem auto; padding: 0 1.25rem 3rem; }
     .section-title {
       font-size: 1.35rem;
@@ -149,6 +188,11 @@
       <span class="badge">Power BI (DAX, PBIP)</span>
       <span class="badge">Excel Avanzado</span>
     </div>
+    <div class="contact-bar">
+      <span>📍 Bogotá - Colombia</span>
+      <span>✉️ <a href="mailto:smesas@unbosque.edu.co">smesas@unbosque.edu.co</a></span>
+      <span>💬 <a href="https://wa.me/573217037560" target="_blank">WhatsApp: +57 321 703 7560</a></span>
+    </div>
   </header>
 
   <main>
@@ -210,6 +254,26 @@
       <div class="btn-row">
         <a class="btn" href="./Proyecto%201%20estudiantes/reportes/power_bi/Dashboard_Estudiantes_BI.pdf" target="_blank">Ver Dashboard en PDF</a>
         <a class="btn secondary" href="https://github.com/Santiagoandres2/portafolio-business-intelligence/tree/main/Proyecto%201%20estudiantes" target="_blank">Ver código y documentación</a>
+      </div>
+    </div>
+
+    <h2 class="section-title">Contacto</h2>
+    <div class="card">
+      <div class="contact-grid">
+        <div class="contact-item">
+          <strong>📍 Ubicación</strong>
+          <span>Bogotá - Colombia</span>
+        </div>
+        <div class="contact-item">
+          <strong>✉️ Correos Electrónicos</strong>
+          <div><a href="mailto:smesas@unbosque.edu.co">smesas@unbosque.edu.co</a></div>
+          <div><a href="mailto:santi30017@hotmail.com">santi30017@hotmail.com</a></div>
+        </div>
+        <div class="contact-item">
+          <strong>💬 WhatsApp / Celular</strong>
+          <div><a href="https://wa.me/573217037560" target="_blank">+57 321 703 7560</a> (Principal)</div>
+          <div><a href="https://wa.me/573118530511" target="_blank">+57 311 853 0511</a> (Secundario)</div>
+        </div>
       </div>
     </div>
   </main>
