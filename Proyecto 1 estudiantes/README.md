@@ -57,8 +57,13 @@ Las medidas principales del modelo semántico incluyen:
 
 ## 📊 Evidencia Visual
 
-### Dashboard Power BI — Resumen Ejecutivo
-![Dashboard Power BI - Resumen Ejecutivo](./reportes/power_bi/Pagina%201.jpg)
+### Dashboard Power BI — Página 1: Resumen Ejecutivo
+![Dashboard Power BI - Resumen Ejecutivo](./reportes/power_bi/dashboard_pagina_1.png)
+
+### Dashboard Power BI — Página 2: Alertas Tempranas y Riesgo Académico
+![Dashboard Power BI - Alertas y Riesgo](./reportes/power_bi/dashboard_pagina_2.png)
+
+📄 **[Descargar Dashboard Completo en PDF](./reportes/power_bi/Dashboard_Estudiantes_BI.pdf)**
 
 ### Gráficas de Análisis Exploratorio (Python)
 | Matrículas por Mes | Deserción por Grado | ICFES por Jornada y Beca |
