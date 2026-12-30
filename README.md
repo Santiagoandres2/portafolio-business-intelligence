@@ -29,6 +29,15 @@ Análisis **End-to-End de Pricing y Regulación Farmacéutica** sobre **39,458 m
 
 ---
 
+### 3. [Dashboard Interactivo de Análisis de Ventas Globales (Excel Avanzado)](./Proyecto%203%20ventas%20supermercado%20excel/)
+Dashboard gerencial interactivo en **Excel Avanzado** (Tablas Dinámicas, Segmentadores y Gráficos Combinados) sobre ventas globales (2011–2014):
+- **KPIs principales:** Total Facturado (`$4,299,866`) · Ticket Promedio (`$245.27`) · Volumen de Compras (`17,531`) · Clientes Únicos (`1,511`).
+- **Análisis:** estacionalidad mensual (pico en diciembre con `$533,519`), Top 5 países y clientes, métodos de envío, segmentos y ventas por región.
+
+👉 **[Ver detalles y descargar Excel del Proyecto 3](./Proyecto%203%20ventas%20supermercado%20excel/README.md)**
+
+---
+
 ## 🛠️ Stack Tecnológico
 
 | Área | Herramientas |
